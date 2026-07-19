@@ -18,6 +18,23 @@ export async function GET(request: Request) {
       throw error;
     }
 
+    const userIds = [...new Set((data ?? []).map((row) => row.user_id))];
+    let profilesMap: Record<string, string> = {};
+
+    if (userIds.length > 0) {
+      const { data: profilesData } = await supabaseAdmin
+        .from("profiles")
+        .select("id, email")
+        .in("id", userIds);
+
+      if (profilesData) {
+        profilesMap = profilesData.reduce((acc, row) => {
+          acc[row.id] = row.email;
+          return acc;
+        }, {} as Record<string, string>);
+      }
+    }
+
     const queue = await Promise.all(
       (data ?? []).map(async (row) => {
         let signedProofUrl: string | null = null;
@@ -34,6 +51,7 @@ export async function GET(request: Request) {
 
         return {
           ...row,
+          user_email: profilesMap[row.user_id] ?? "Unknown User",
           signedProofUrl,
         };
       }),

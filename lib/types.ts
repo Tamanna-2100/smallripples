@@ -85,6 +85,7 @@ export interface MasterProofQueueItem {
   created_at: string;
   storage_path: string | null;
   signedProofUrl: string | null;
+  user_email?: string;
 }
 
 export interface GoodieDelivery {

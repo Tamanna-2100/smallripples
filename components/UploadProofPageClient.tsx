@@ -37,10 +37,15 @@ export function UploadProofPageClient() {
     };
   }, [supabase]);
 
+  const masterEmail = process.env.NEXT_PUBLIC_MASTER_USER_EMAIL;
+  const isMaster = Boolean(masterEmail && user?.email === masterEmail);
+
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
       <header className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-serif text-3xl text-amber-900">Upload donation proof</h1>
+        <h1 className="font-serif text-3xl text-amber-900">
+          {isMaster ? "Master Control Room" : "Upload donation proof"}
+        </h1>
         <div className="flex gap-2">
           <Link href="/" className="pencil-pill">
             Home
@@ -51,15 +56,22 @@ export function UploadProofPageClient() {
         </div>
       </header>
 
-      <ProofSubmissionPanel
-        selectedNgo={selectedNgo}
-        currentUser={user}
-        ngos={ngoDirectory}
-        onNgoChanged={setSelectedNgo}
-      />
-      <UserGoodiesInbox currentUser={user} />
-      <AdminApprovalPanel currentUser={user} />
-      <MasterGoodieUploader currentUser={user} />
+      {isMaster ? (
+        <>
+          <AdminApprovalPanel currentUser={user} />
+          <MasterGoodieUploader currentUser={user} />
+        </>
+      ) : (
+        <>
+          <ProofSubmissionPanel
+            selectedNgo={selectedNgo}
+            currentUser={user}
+            ngos={ngoDirectory}
+            onNgoChanged={setSelectedNgo}
+          />
+          <UserGoodiesInbox currentUser={user} />
+        </>
+      )}
     </main>
   );
 }
