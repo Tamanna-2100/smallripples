@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 
 interface AdminApprovalPanelProps {
   currentUser: User | null;
+  isMaster?: boolean;
 }
 
 interface ToggleSwitchProps {
@@ -37,8 +38,7 @@ function ToggleSwitch({ isOn, onChange, disabled }: ToggleSwitchProps) {
   );
 }
 
-export function AdminApprovalPanel({ currentUser }: AdminApprovalPanelProps) {
-  const masterEmail = process.env.NEXT_PUBLIC_MASTER_USER_EMAIL;
+export function AdminApprovalPanel({ currentUser, isMaster = false }: AdminApprovalPanelProps) {
   const supabase = useMemo(() => getSupabaseClient(), []);
   const [queue, setQueue] = useState<MasterProofQueueItem[]>([]);
   const [message, setMessage] = useState("");
@@ -50,8 +50,6 @@ export function AdminApprovalPanel({ currentUser }: AdminApprovalPanelProps) {
 
   // Tracks which submission IDs are toggled on (approved)
   const [toggledStates, setToggledStates] = useState<Record<string, boolean>>({});
-
-  const isMaster = Boolean(masterEmail && currentUser?.email === masterEmail);
 
   useEffect(() => {
     const loadQueue = async () => {

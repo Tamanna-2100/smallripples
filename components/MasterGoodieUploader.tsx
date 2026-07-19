@@ -6,6 +6,7 @@ import { getSupabaseClient } from "@/lib/supabaseClient";
 
 interface MasterGoodieUploaderProps {
   currentUser: User | null;
+  isMaster?: boolean;
 }
 
 function thisMonthKey(): string {
@@ -14,16 +15,13 @@ function thisMonthKey(): string {
   return `${now.getUTCFullYear()}-${month}`;
 }
 
-export function MasterGoodieUploader({ currentUser }: MasterGoodieUploaderProps) {
-  const masterEmail = process.env.NEXT_PUBLIC_MASTER_USER_EMAIL;
+export function MasterGoodieUploader({ currentUser, isMaster = false }: MasterGoodieUploaderProps) {
   const supabase = useMemo(() => getSupabaseClient(), []);
   const [monthKey, setMonthKey] = useState(thisMonthKey());
   const [donationCard, setDonationCard] = useState<File | null>(null);
   const [recipeCard, setRecipeCard] = useState<File | null>(null);
   const [message, setMessage] = useState("");
   const [isPending, startTransition] = useTransition();
-
-  const isMaster = Boolean(masterEmail && currentUser?.email === masterEmail);
 
   if (!isMaster) return null;
 

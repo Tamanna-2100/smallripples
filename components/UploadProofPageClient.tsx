@@ -37,8 +37,31 @@ export function UploadProofPageClient() {
     };
   }, [supabase]);
 
-  const masterEmail = process.env.NEXT_PUBLIC_MASTER_USER_EMAIL;
-  const isMaster = Boolean(masterEmail && user?.email === masterEmail);
+  const [role, setRole] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!supabase || !user) {
+      setRole(null);
+      return;
+    }
+
+    const fetchRole = async () => {
+      const { data } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", user.id)
+        .single();
+      if (data) {
+        setRole(data.role);
+      } else {
+        setRole("user");
+      }
+    };
+
+    void fetchRole();
+  }, [supabase, user]);
+
+  const isMaster = role === "master";
 
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
@@ -58,8 +81,8 @@ export function UploadProofPageClient() {
 
       {isMaster ? (
         <>
-          <AdminApprovalPanel currentUser={user} />
-          <MasterGoodieUploader currentUser={user} />
+          <AdminApprovalPanel currentUser={user} isMaster={isMaster} />
+          <MasterGoodieUploader currentUser={user} isMaster={isMaster} />
         </>
       ) : (
         <>
