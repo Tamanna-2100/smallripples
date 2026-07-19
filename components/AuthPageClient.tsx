@@ -4,22 +4,25 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { User } from "@supabase/supabase-js";
 import { AuthWizard } from "@/components/AuthWizard";
-import { getSupabaseClient } from "@/lib/supabaseClient";
+import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabaseClient";
 
 export function AuthPageClient() {
   const supabase = useMemo(() => getSupabaseClient(), []);
   const [user, setUser] = useState<User | null>(null);
 
   useEffect(() => {
+    console.log("[AuthPage] Supabase configuration check:", isSupabaseConfigured());
     if (!supabase) return;
 
     void supabase.auth.getSession().then(({ data }) => {
+      console.log("[AuthPage] Load session user:", data.session?.user?.email ?? "none");
       setUser(data.session?.user ?? null);
     });
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      console.log("[AuthPage] Auth state change event:", event, "User:", session?.user?.email ?? "none");
       setUser(session?.user ?? null);
     });
 

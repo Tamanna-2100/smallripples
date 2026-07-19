@@ -4,7 +4,9 @@ const supabaseUrl =
   process.env.NEXT_PUBLIC_SUPABASE_URL ?? "https://prmxfhxmgbgttkaiyhsy.supabase.co";
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
 
-let clientSingleton: SupabaseClient | null = null;
+const globalForSupabase = globalThis as unknown as {
+  supabaseClient: SupabaseClient | null;
+};
 
 export function isSupabaseConfigured(): boolean {
   return Boolean(supabaseUrl && supabaseAnonKey);
@@ -15,8 +17,8 @@ export function getSupabaseClient(): SupabaseClient | null {
     return null;
   }
 
-  if (!clientSingleton) {
-    clientSingleton = createClient(supabaseUrl, supabaseAnonKey, {
+  if (!globalForSupabase.supabaseClient) {
+    globalForSupabase.supabaseClient = createClient(supabaseUrl, supabaseAnonKey, {
       auth: {
         persistSession: true,
         autoRefreshToken: true,
@@ -24,5 +26,5 @@ export function getSupabaseClient(): SupabaseClient | null {
     });
   }
 
-  return clientSingleton;
+  return globalForSupabase.supabaseClient;
 }

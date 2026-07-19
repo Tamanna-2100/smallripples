@@ -17,15 +17,18 @@ export function UploadProofPageClient() {
   const [selectedNgo, setSelectedNgo] = useState<NGO | null>(null);
 
   useEffect(() => {
+    console.log("[UploadProofPage] Supabase client initialized:", Boolean(supabase));
     if (!supabase) return;
 
     void supabase.auth.getSession().then(({ data }) => {
+      console.log("[UploadProofPage] Load session user:", data.session?.user?.email ?? "none");
       setUser(data.session?.user ?? null);
     });
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      console.log("[UploadProofPage] Auth state change event:", event, "User:", session?.user?.email ?? "none");
       setUser(session?.user ?? null);
     });
 

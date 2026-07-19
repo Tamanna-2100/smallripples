@@ -1,6 +1,8 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-let adminSingleton: SupabaseClient | null = null;
+const globalForAdmin = globalThis as unknown as {
+  adminClient: SupabaseClient | null;
+};
 
 export function getSupabaseAdmin(): SupabaseClient {
   const supabaseUrl =
@@ -11,8 +13,8 @@ export function getSupabaseAdmin(): SupabaseClient {
     throw new Error("SUPABASE_SERVICE_ROLE_KEY is required for admin operations.");
   }
 
-  if (!adminSingleton) {
-    adminSingleton = createClient(supabaseUrl, serviceRoleKey, {
+  if (!globalForAdmin.adminClient) {
+    globalForAdmin.adminClient = createClient(supabaseUrl, serviceRoleKey, {
       auth: {
         autoRefreshToken: false,
         persistSession: false,
@@ -20,5 +22,5 @@ export function getSupabaseAdmin(): SupabaseClient {
     });
   }
 
-  return adminSingleton;
+  return globalForAdmin.adminClient;
 }
