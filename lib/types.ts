@@ -25,7 +25,8 @@ export type PaymentMethod =
   | "Secure Portal"
   | "Direct Bank Transfer Gateway"
   | "Website Payment Gateway"
-  | "Online Payment Gateway";
+  | "Online Payment Gateway"
+  | "Wire Transfer";
 
 export type NGOCategory =
   | "Food Scarcity"
@@ -37,7 +38,12 @@ export type NGOCategory =
   | "Climate Justice"
   | "Civic Action"
   | "Clean Tech"
-  | "Eco-conscious";
+  | "Eco-conscious"
+  | "Environmental Justice"
+  | "Education"
+  | "Digital Empowerment"
+  | "Reforestation"
+  | "Clean Energy";
 
 export interface NGO {
   id: string;
