@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf8f5;
+  --foreground: #4a3928;
+  --paper-warm: #fff8ee;
+  --line-soft: #8a6a43;
+  --accent-tab: #f7cf8e;
+  --accent-tab-active: #f1b95a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-diary-sans);
+  --font-serif: var(--font-diary-serif);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-diary-sans), ui-rounded, sans-serif;
+  background-image:
+    radial-gradient(circle at 22% 17%, rgba(254, 235, 203, 0.75), transparent 33%),
+    radial-gradient(circle at 80% 4%, rgba(234, 242, 255, 0.72), transparent 27%),
+    radial-gradient(circle at 15% 85%, rgba(240, 223, 201, 0.75), transparent 28%),
+    linear-gradient(180deg, #fefaf3 0%, #faf8f5 100%);
+}
+
+.sketch-card {
+  border: 2px solid color-mix(in srgb, var(--line-soft) 60%, transparent);
+  border-radius: 31px 29px 34px 26px / 23px 30px 27px 29px;
+  background: linear-gradient(145deg, rgba(255, 252, 244, 0.93), rgba(255, 246, 235, 0.88));
+  box-shadow:
+    0 9px 0 rgba(132, 88, 40, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+
+.notebook-panel {
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(149, 123, 84, 0.15) 0,
+      rgba(149, 123, 84, 0.15) 1px,
+      transparent 1px,
+      transparent 31px
+    );
+}
+
+.pencil-pill {
+  border: 2px solid rgba(138, 106, 67, 0.5);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.78rem;
+  color: #6b4c2c;
+  background: #ffe9c8;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.pencil-pill:hover {
+  transform: translateY(-1px);
+  background: #fddca8;
+}
+
+.pencil-pill-active {
+  background: var(--accent-tab-active);
+  border-color: rgba(110, 75, 33, 0.65);
+}
+
+.marker-tab {
+  border: 2px solid rgba(126, 84, 40, 0.52);
+  border-radius: 100px;
+  background: var(--accent-tab);
+  color: #6a451f;
+  font-weight: 700;
+  padding: 0.52rem 1rem;
+  transition: transform 150ms ease, background-color 200ms ease;
+}
+
+.marker-tab:hover {
+  background: #f4c271;
+}
+
+.field-row {
+  display: grid;
+  gap: 0.35rem;
+  color: #5f4124;
+  font-size: 0.9rem;
+}
+
+.sketch-input {
+  width: 100%;
+  border: 2px solid rgba(138, 106, 67, 0.45);
+  background: var(--paper-warm);
+  border-radius: 20px 18px 24px 20px / 18px 24px 18px 23px;
+  padding: 0.58rem 0.8rem;
+  outline: none;
+}
+
+.sketch-input:focus {
+  border-color: #99612a;
+}

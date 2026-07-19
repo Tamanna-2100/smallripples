@@ -1,0 +1,62 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import type { User } from "@supabase/supabase-js";
+import { ProofSubmissionPanel } from "@/components/ProofSubmissionPanel";
+import { UserGoodiesInbox } from "@/components/UserGoodiesInbox";
+import { AdminApprovalPanel } from "@/components/AdminApprovalPanel";
+import { MasterGoodieUploader } from "@/components/MasterGoodieUploader";
+import { ngoDirectory } from "@/lib/mockNgos";
+import { getSupabaseClient } from "@/lib/supabaseClient";
+import type { NGO } from "@/lib/types";
+
+export function UploadProofPageClient() {
+  const supabase = useMemo(() => getSupabaseClient(), []);
+  const [user, setUser] = useState<User | null>(null);
+  const [selectedNgo, setSelectedNgo] = useState<NGO | null>(null);
+
+  useEffect(() => {
+    if (!supabase) return;
+
+    void supabase.auth.getSession().then(({ data }) => {
+      setUser(data.session?.user ?? null);
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+    });
+
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, [supabase]);
+
+  return (
+    <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+      <header className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="font-serif text-3xl text-amber-900">Upload donation proof</h1>
+        <div className="flex gap-2">
+          <Link href="/" className="pencil-pill">
+            Home
+          </Link>
+          <Link href="/auth" className="pencil-pill">
+            Log in / sign up
+          </Link>
+        </div>
+      </header>
+
+      <ProofSubmissionPanel
+        selectedNgo={selectedNgo}
+        currentUser={user}
+        ngos={ngoDirectory}
+        onNgoChanged={setSelectedNgo}
+      />
+      <UserGoodiesInbox currentUser={user} />
+      <AdminApprovalPanel currentUser={user} />
+      <MasterGoodieUploader currentUser={user} />
+    </main>
+  );
+}
