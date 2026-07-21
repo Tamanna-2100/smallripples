@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Caveat, Nunito } from "next/font/google";
 import "./globals.css";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 
 const diarySans = Nunito({
   variable: "--font-diary-sans",
@@ -28,7 +30,11 @@ export default function RootLayout({
       lang="en"
       className={`${diarySans.variable} ${diarySerif.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <Navbar />
+        <div className="flex-1 flex flex-col">{children}</div>
+        <Footer />
+      </body>
     </html>
   );
 }
