@@ -316,7 +316,7 @@ export function HomeClient() {
                 {/* Detailed wiggling laptop with glowing screen */}
                 <div className="w-24 h-20 border-3 border-amber-950 bg-stone-100 rounded-md relative flex items-center justify-center wobble-filter shadow-inner" style={{ animationDelay: "0.25s" }}>
                   <div className="w-18 h-14 border border-amber-800/40 bg-sky-100 rounded flex flex-col justify-between p-1.5 shadow-[0_0_15px_rgba(235,245,255,0.7)]">
-                    <span className="text-[7px] font-bold text-sky-900 border-b border-sky-200 pb-0.5">SMALLRIPPLES</span>
+                    <span className="text-[7px] font-bold text-sky-900 border-b border-sky-200 pb-0.5">COZY DEEDS</span>
                     <div className="w-full h-6 bg-white border border-sky-200 rounded-[3px] text-[5px] text-emerald-800 flex items-center justify-center font-bold font-mono">
                       UPLOAD [✓]
                     </div>

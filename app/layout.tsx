@@ -3,6 +3,7 @@ import { Caveat, Nunito } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { CookieConsent } from "@/components/CookieConsent";
 
 const diarySans = Nunito({
   variable: "--font-diary-sans",
@@ -16,7 +17,7 @@ const diarySerif = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: "Small Ripples",
+  title: "Cozy Deeds",
   description: "A cozy small-web platform for NGO discovery, proof uploads, and reward dispatch.",
 };
 
@@ -34,6 +35,7 @@ export default function RootLayout({
         <Navbar />
         <div className="flex-1 flex flex-col">{children}</div>
         <Footer />
+        <CookieConsent />
       </body>
     </html>
   );

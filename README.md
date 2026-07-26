@@ -1,4 +1,4 @@
-# Small Ripples
+# Cozy Deeds
 
 A cozy, sketchbook-style Small Web platform where users:
 

@@ -11,7 +11,7 @@ export function Footer() {
     <>
       <footer className="w-full mt-auto py-8 border-t border-amber-800/10 bg-[#FAF8F5]">
         <div className="mx-auto max-w-[1400px] px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-amber-800/60 font-medium">
-          <p className="font-serif">© 2026 Small Ripples. Drawn with love.</p>
+          <p className="font-serif">© 2026 Cozy Deeds. Drawn with love.</p>
           <div className="flex items-center gap-6">
             <button
               onClick={() => setIsContactOpen(true)}
@@ -19,6 +19,12 @@ export function Footer() {
             >
               Contact Us
             </button>
+            <Link
+              href="/terms"
+              className="hover:text-amber-950 transition-colors border-b border-dashed border-amber-800/30 hover:border-amber-950"
+            >
+              Terms of Use
+            </Link>
             <Link
               href="/privacy"
               className="hover:text-amber-950 transition-colors border-b border-dashed border-amber-800/30 hover:border-amber-950"
@@ -60,16 +66,16 @@ export function Footer() {
                   <span className="text-xs font-semibold uppercase tracking-wider text-amber-800/70 block">
                     General Inquiries
                   </span>
-                  <a href="mailto:hello@smallripples.org" className="text-base text-amber-900 hover:underline">
-                    hello@smallripples.org
+                  <a href="mailto:hello@cozydeeds.org" className="text-base text-amber-900 hover:underline">
+                    hello@cozydeeds.org
                   </a>
                 </div>
                 <div>
                   <span className="text-xs font-semibold uppercase tracking-wider text-amber-800/70 block">
                     Support & Verification
                   </span>
-                  <a href="mailto:support@smallripples.org" className="text-base text-amber-900 hover:underline">
-                    support@smallripples.org
+                  <a href="mailto:support@cozydeeds.org" className="text-base text-amber-900 hover:underline">
+                    support@cozydeeds.org
                   </a>
                 </div>
               </div>
